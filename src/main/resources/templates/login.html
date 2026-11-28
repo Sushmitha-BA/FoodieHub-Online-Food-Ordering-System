@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Login')}"></head>
+
+<body>
+
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<section class="section">
+    <div class="container">
+
+        <div class="card" style="max-width: 450px; margin: auto; padding: 30px;">
+
+            <h2 class="section-title">Welcome Back!</h2>
+            <p class="section-sub">Login to your FoodieHub account.</p>
+
+            <div th:if="${successMessage}" class="status-box"
+                 th:text="${successMessage}"></div>
+
+            <div th:if="${errorMessage}" class="status-box"
+                 th:text="${errorMessage}"></div>
+
+            <form th:action="@{/login}" method="post">
+
+                <label>Email Address</label>
+                <input type="email" name="email"
+                       placeholder="Enter your email" required>
+
+                <label>Password</label>
+                <input type="password" name="password"
+                       placeholder="Enter your password" required>
+
+                <button type="submit" class="btn"
+                        style="width: 100%; margin-top: 20px;">
+                    Login
+                </button>
+
+            </form>
+
+            <p style="text-align: center; margin-top: 20px;">
+                Don't have an account?
+                <a th:href="@{/register}">Register here</a>
+            </p>
+
+        </div>
+    </div>
+</section>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>
