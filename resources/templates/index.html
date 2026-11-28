@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Home')}"></head>
+<body>
+
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<!-- Hero section -->
+<section class="hero">
+    <div class="container hero-inner">
+        <h1>Hungry? Order your <span>favourite food</span> online</h1>
+        <p>Fresh, hot and delivered to your door. Pay with Cash on Delivery.</p>
+        <form class="search-box" th:action="@{/menu}" method="get">
+            <input type="text" name="keyword" placeholder="Search burgers, pizza, biryani...">
+            <button type="submit" class="btn">Search</button>
+        </form>
+    </div>
+</section>
+
+<!-- Categories -->
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">Food Categories</h2>
+        <p class="section-sub">Pick a category and start ordering</p>
+
+        <div class="grid">
+            <a class="card category-card" th:each="c : ${categories}"
+               th:href="@{/menu(categoryId=${c.id})}">
+                <div class="card-icon" th:text="${#strings.substring(c.name, 0, 1)}">B</div>
+                <h3 th:text="${c.name}">Category</h3>
+                <p th:text="${c.description}">Description</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- How it works -->
+<section class="section alt">
+    <div class="container">
+        <h2 class="section-title">How It Works</h2>
+        <div class="grid grid-3">
+            <div class="card step">
+                <span class="step-no">1</span>
+                <h3>Choose</h3>
+                <p>Browse the menu and pick your food.</p>
+            </div>
+            <div class="card step">
+                <span class="step-no">2</span>
+                <h3>Order</h3>
+                <p>Add to cart and enter your delivery address.</p>
+            </div>
+            <div class="card step">
+                <span class="step-no">3</span>
+                <h3>Enjoy</h3>
+                <p>Pay cash on delivery and enjoy your meal.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Database status -->
+<section class="section">
+    <div class="container">
+        <div class="status-box">
+            Database connected successfully.
+            Categories stored in MySQL: <strong th:text="${categoryCount}">0</strong>
+        </div>
+    </div>
+</section>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>
