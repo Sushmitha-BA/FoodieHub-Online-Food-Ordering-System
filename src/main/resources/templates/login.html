@@ -10,40 +10,61 @@
 <section class="section">
     <div class="container">
 
-        <div class="card" style="max-width: 450px; margin: auto; padding: 30px;">
+        <div class="form-card">
 
-            <h2 class="section-title">Welcome Back!</h2>
-            <p class="section-sub">Login to your FoodieHub account.</p>
+            <h2 class="section-title">Login to FoodieHub</h2>
 
-            <div th:if="${successMessage}" class="status-box"
-                 th:text="${successMessage}"></div>
+            <p class="section-sub">
+                Enter your email and password to continue.
+            </p>
 
-            <div th:if="${errorMessage}" class="status-box"
-                 th:text="${errorMessage}"></div>
+            <div th:if="${param.error}" class="error-message">
+                Invalid email or password. Please try again.
+            </div>
+
+            <div th:if="${successMessage}" class="success-message"
+                 th:text="${successMessage}">
+            </div>
+
+            <div th:if="${errorMessage}" class="error-message"
+                 th:text="${errorMessage}">
+            </div>
 
             <form th:action="@{/login}" method="post">
 
-                <label>Email Address</label>
-                <input type="email" name="email"
-                       placeholder="Enter your email" required>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required>
+                </div>
 
-                <label>Password</label>
-                <input type="password" name="password"
-                       placeholder="Enter your password" required>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required>
+                </div>
 
-                <button type="submit" class="btn"
-                        style="width: 100%; margin-top: 20px;">
+                <button type="submit" class="btn">
                     Login
                 </button>
 
             </form>
 
-            <p style="text-align: center; margin-top: 20px;">
+            <p>
                 Don't have an account?
                 <a th:href="@{/register}">Register here</a>
             </p>
 
         </div>
+
     </div>
 </section>
 
