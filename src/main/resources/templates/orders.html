@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('My Orders')}"></head>
+
+<body>
+
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<section class="section">
+    <div class="container">
+
+        <h2 class="section-title">My Orders</h2>
+
+        <p class="section-sub">
+            View your previous food orders and their current status.
+        </p>
+
+        <div th:if="${#lists.isEmpty(orders)}">
+            <div class="card">
+                <h3>No Orders Found</h3>
+                <p>You have not placed any orders yet.</p>
+                <a th:href="@{/menu}" class="btn">Browse Food Menu</a>
+            </div>
+        </div>
+
+        <div th:each="order : ${orders}" class="card">
+
+            <h3>
+                Order ID:
+                <span th:text="${order.orderCode}">Order Code</span>
+            </h3>
+
+            <p>
+                Order Date:
+                <span th:text="${#temporals.format(order.orderDate, 'dd-MM-yyyy HH:mm')}">
+                    Order Date
+                </span>
+            </p>
+
+            <p>
+                Total Amount: ₹
+                <strong th:text="${order.totalAmount}">0</strong>
+            </p>
+
+            <p>
+                Payment Method:
+                <span th:text="${order.paymentMethod}">COD</span>
+            </p>
+
+            <p>
+                Order Status:
+                <strong th:text="${order.status}">PENDING</strong>
+            </p>
+
+            <h4>Ordered Items</h4>
+
+            <div th:each="item : ${order.items}">
+                <p>
+                    <span th:text="${item.foodItem.name}">Food Name</span>
+                    -
+                    Quantity:
+                    <span th:text="${item.quantity}">1</span>
+                </p>
+            </div>
+
+            <hr>
+
+        </div>
+
+        <br>
+
+        <a th:href="@{/menu}" class="btn">Continue Shopping</a>
+
+    </div>
+</section>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>

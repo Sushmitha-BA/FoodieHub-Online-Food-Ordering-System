@@ -1,3 +1,4 @@
+
 package com.foodorder.controller;
 
 import com.foodorder.model.Order;
@@ -6,6 +7,8 @@ import com.foodorder.repository.OrderRepository;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @Controller
 public class OrderController {
@@ -28,5 +31,18 @@ public class OrderController {
         model.addAttribute("order", order);
 
         return "order-success";
+    }
+
+    @GetMapping("/orders")
+    public String showOrderHistory(Model model) {
+
+        Long userId = 1L;
+
+        List<Order> orders =
+                orderRepository.findByUserIdOrderByOrderDateDesc(userId);
+
+        model.addAttribute("orders", orders);
+
+        return "orders";
     }
 }
