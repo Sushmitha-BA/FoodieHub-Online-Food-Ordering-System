@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registered Customers | FoodieHub</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/admin :: adminNav}"></div>
+
+<section class="section">
+    <div class="container">
+
+        <h2 class="section-title">Registered Customers</h2>
+        <p class="section-sub">View all customers registered on FoodieHub.</p>
+
+        <div class="card">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Registered Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="customer : ${customers}"
+                        th:if="${customer.role == 'ROLE_CUSTOMER'}">
+
+                        <td th:text="${customer.id}">1</td>
+
+                        <td th:text="${customer.fullName}">Customer Name</td>
+
+                        <td th:text="${customer.email}">customer@email.com</td>
+
+                        <td th:text="${customer.phone}">Phone</td>
+
+                        <td th:text="${#temporals.format(customer.createdAt, 'dd-MM-yyyy')}">
+                            Date
+                        </td>
+
+                    </tr>
+
+                </tbody>
+            </table>
+
+            <p th:if="${#lists.isEmpty(customers)}">
+                No registered customers found.
+            </p>
+
+        </div>
+
+        <br>
+
+        <a th:href="@{/admin}" class="btn">
+            Back to Dashboard
+        </a>
+
+    </div>
+</section>
+
+</body>
+</html>

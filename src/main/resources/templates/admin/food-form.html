@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Form | FoodieHub</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/admin :: adminNav}"></div>
+
+<section class="section">
+    <div class="container">
+
+        <h2 class="section-title">Add or Edit Food Item</h2>
+
+        <div class="card">
+
+            <form th:action="@{/admin/foods/save}"
+                  th:object="${foodItem}"
+                  method="post">
+
+                <!-- Hidden ID for editing existing food -->
+                <input type="hidden" th:field="*{id}">
+
+                <label>Food Name</label>
+                <input type="text"
+                       th:field="*{name}"
+                       placeholder="Enter food name"
+                       required>
+
+                <label>Description</label>
+                <textarea th:field="*{description}"
+                          placeholder="Enter food description"></textarea>
+
+                <label>Price (₹)</label>
+                <input type="number"
+                       th:field="*{price}"
+                       min="1"
+                       step="0.01"
+                       placeholder="Enter price"
+                       required>
+
+                <label>Category</label>
+                <select name="categoryId" required>
+
+                    <option value="">Select Category</option>
+
+                    <option th:each="category : ${categories}"
+                            th:value="${category.id}"
+                            th:text="${category.name}"
+                            th:selected="${foodItem.category != null and foodItem.category.id == category.id}">
+                    </option>
+
+                </select>
+
+                <label>
+                    <input type="checkbox"
+                           th:field="*{available}">
+                    Available
+                </label>
+
+                <br><br>
+
+                <button type="submit" class="btn">
+                    Save Food Item
+                </button>
+
+                <a th:href="@{/admin/foods}" class="btn">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+<nav th:fragment="adminNav" class="navbar">
+    <div class="container nav-inner">
+
+        <a th:href="@{/admin}" class="brand">
+            Foodie<span>Hub Admin</span>
+        </a>
+
+        <nav class="nav-links">
+            <a th:href="@{/admin}">Dashboard</a>
+            <a th:href="@{/admin/foods}">Manage Foods</a>
+            <a th:href="@{/admin/orders}">Orders</a>
+            <a th:href="@{/admin/customers}">Customers</a>
+            <a th:href="@{/}">Customer Website</a>
+        </nav>
+
+    </div>
+</nav>
+
+</body>
+</html>

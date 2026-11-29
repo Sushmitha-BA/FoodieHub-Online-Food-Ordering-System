@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Orders | FoodieHub</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/admin :: adminNav}"></div>
+
+<section class="section">
+    <div class="container">
+
+        <h2 class="section-title">Manage Customer Orders</h2>
+        <p class="section-sub">View orders and update their status.</p>
+
+        <div class="card">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order Code</th>
+                        <th>Customer</th>
+                        <th>Order Date</th>
+                        <th>Amount</th>
+                        <th>Current Status</th>
+                        <th>Update Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="order : ${orders}">
+
+                        <td th:text="${order.orderCode}">Order ID</td>
+
+                        <td th:text="${order.user.fullName}">Customer</td>
+
+                        <td th:text="${#temporals.format(order.orderDate, 'dd-MM-yyyy HH:mm')}">
+                            Order Date
+                        </td>
+
+                        <td>
+                            ₹<span th:text="${order.totalAmount}">0</span>
+                        </td>
+
+                        <td th:text="${order.status.label}">
+                            Pending
+                        </td>
+
+                        <td>
+
+                            <form th:action="@{/admin/orders/update-status/{id}(id=${order.id})}"
+                                  method="post">
+
+                                <select name="status">
+
+                                    <option th:each="status : ${statuses}"
+                                            th:value="${status}"
+                                            th:text="${status.label}"
+                                            th:selected="${status == order.status}">
+                                    </option>
+
+                                </select>
+
+                                <button type="submit" class="btn">
+                                    Update
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+            </table>
+
+            <p th:if="${#lists.isEmpty(orders)}">
+                No customer orders available.
+            </p>
+
+        </div>
+
+        <br>
+
+        <a th:href="@{/admin}" class="btn">
+            Back to Dashboard
+        </a>
+
+    </div>
+</section>
+
+</body>
+</html>

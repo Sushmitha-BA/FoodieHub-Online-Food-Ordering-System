@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Foods | FoodieHub</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/admin :: adminNav}"></div>
+
+<section class="section">
+    <div class="container">
+
+        <h2 class="section-title">Manage Food Items</h2>
+        <p class="section-sub">Add, edit and delete food items.</p>
+
+        <a th:href="@{/admin/foods/add}" class="btn">
+            Add New Food
+        </a>
+
+        <br><br>
+
+        <div class="card">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Food Name</th>
+                        <th>Description</th>
+                        <th>Price</th>
+                        <th>Category</th>
+                        <th>Availability</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="food : ${foods}">
+
+                        <td th:text="${food.id}">1</td>
+
+                        <td th:text="${food.name}">Food Name</td>
+
+                        <td th:text="${food.description}">Description</td>
+
+                        <td>
+                            ₹<span th:text="${food.price}">100</span>
+                        </td>
+
+                        <td th:text="${food.category.name}">
+                            Category
+                        </td>
+
+                        <td th:text="${food.available ? 'Available' : 'Unavailable'}">
+                            Available
+                        </td>
+
+                        <td>
+                            <a th:href="@{/admin/foods/edit/{id}(id=${food.id})}"
+                               class="btn">
+                                Edit
+                            </a>
+
+                            <a th:href="@{/admin/foods/delete/{id}(id=${food.id})}"
+                               class="btn"
+                               onclick="return confirm('Are you sure you want to delete this food item?')">
+                                Delete
+                            </a>
+                        </td>
+
+                    </tr>
+
+                </tbody>
+            </table>
+
+            <p th:if="${#lists.isEmpty(foods)}">
+                No food items found.
+            </p>
+
+        </div>
+
+        <br>
+
+        <a th:href="@{/admin}" class="btn">
+            Back to Dashboard
+        </a>
+
+    </div>
+</section>
+
+</body>
+</html>

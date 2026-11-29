@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | FoodieHub</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/admin :: adminNav}"></div>
+
+<section class="section">
+    <div class="container">
+
+        <h2 class="section-title">Admin Dashboard</h2>
+        <p class="section-sub">Welcome to FoodieHub Administration</p>
+
+        <!-- Dashboard Statistics -->
+        <div class="grid">
+
+            <div class="card">
+                <h3>Total Revenue</h3>
+                <h2>₹<span th:text="${revenue}">0</span></h2>
+            </div>
+
+            <div class="card">
+                <h3>Today's Orders</h3>
+                <h2 th:text="${todayOrders}">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Orders</h3>
+                <h2 th:text="${totalOrders}">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Pending Orders</h3>
+                <h2 th:text="${pendingOrders}">0</h2>
+            </div>
+
+        </div>
+
+        <br>
+
+        <!-- Order Status -->
+        <h3>Orders by Status</h3>
+
+        <div class="grid">
+
+            <div class="card">
+                <h4>Confirmed</h4>
+                <h2 th:text="${confirmedOrders}">0</h2>
+            </div>
+
+            <div class="card">
+                <h4>Preparing</h4>
+                <h2 th:text="${preparingOrders}">0</h2>
+            </div>
+
+            <div class="card">
+                <h4>Delivered</h4>
+                <h2 th:text="${deliveredOrders}">0</h2>
+            </div>
+
+        </div>
+
+        <br>
+
+        <!-- Top Selling Foods -->
+        <h3>Top Selling Foods</h3>
+
+        <div class="card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Food Name</th>
+                        <th>Total Quantity Sold</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="food : ${topFoods}">
+                        <td th:text="${food.foodName}">Food</td>
+                        <td th:text="${food.totalSold}">0</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p th:if="${#lists.isEmpty(topFoods)}">
+                No food sales available yet.
+            </p>
+        </div>
+
+        <br>
+
+        <!-- Recent Orders -->
+        <h3>Recent Orders</h3>
+
+        <div class="card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order Code</th>
+                        <th>Customer</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="order : ${recentOrders}">
+                        <td th:text="${order.orderCode}">Order ID</td>
+                        <td th:text="${order.user.fullName}">Customer</td>
+                        <td>₹<span th:text="${order.totalAmount}">0</span></td>
+                        <td th:text="${order.status.label}">Pending</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p th:if="${#lists.isEmpty(recentOrders)}">
+                No orders available yet.
+            </p>
+        </div>
+
+        <br>
+
+        <a th:href="@{/admin/foods}" class="btn">Manage Foods</a>
+        <a th:href="@{/admin/orders}" class="btn">Manage Orders</a>
+        <a th:href="@{/admin/customers}" class="btn">View Customers</a>
+
+    </div>
+</section>
+
+</body>
+</html>
