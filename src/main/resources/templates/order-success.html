@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Order Successful')}"></head>
+
+<body>
+
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<section class="section">
+    <div class="container">
+
+        <div class="card">
+
+            <h2 class="section-title">
+                Order Placed Successfully!
+            </h2>
+
+            <p>Thank you for ordering with FoodieHub.</p>
+
+            <h3>Order Details</h3>
+
+            <p>
+                Order ID:
+                <strong th:text="${order.orderCode}">FO-12345</strong>
+            </p>
+
+            <p>
+                Order Status:
+                <strong th:text="${order.status.label}">Pending</strong>
+            </p>
+
+            <p>
+                Total Amount: ₹
+                <strong th:text="${order.totalAmount}">0</strong>
+            </p>
+
+            <p>
+                Delivery Address:
+                <span th:text="${order.deliveryAddress}">Address</span>
+            </p>
+
+            <h3>Ordered Items</h3>
+
+            <div th:each="item : ${order.items}">
+                <p>
+                    <strong th:text="${item.foodItem.name}">Food Name</strong>
+                    - Quantity:
+                    <span th:text="${item.quantity}">1</span>
+                    - Price: ₹
+                    <span th:text="${item.unitPrice}">100</span>
+                </p>
+            </div>
+
+            <a th:href="@{/menu}" class="btn">
+                Continue Shopping
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>

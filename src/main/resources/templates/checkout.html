@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Checkout')}"></head>
+
+<body>
+
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<section class="section">
+    <div class="container">
+
+        <h2 class="section-title">Checkout</h2>
+
+        <h3>Order Summary</h3>
+
+        <div class="card" th:each="item : ${cartItems}">
+            <p>
+                <strong th:text="${item.foodItem.name}">Food Name</strong>
+            </p>
+
+            <p>
+                Quantity:
+                <span th:text="${item.quantity}">1</span>
+            </p>
+
+            <p>
+                Price: ₹
+                <span th:text="${item.foodItem.price}">100</span>
+            </p>
+        </div>
+
+        <h3>
+            Total Amount: ₹
+            <span th:text="${total}">0</span>
+        </h3>
+
+        <form th:action="@{/checkout/place-order}" method="post">
+
+            <label>Delivery Address</label>
+            <textarea name="deliveryAddress"
+                      placeholder="Enter your full delivery address"
+                      required></textarea>
+
+            <br><br>
+
+            <label>Phone Number</label>
+            <input type="tel"
+                   name="phone"
+                   placeholder="Enter phone number"
+                   pattern="[0-9]{10}"
+                   required>
+
+            <br><br>
+
+            <label>Payment Method</label>
+
+            <select name="paymentMethod" required>
+                <option value="COD">Cash on Delivery</option>
+            </select>
+
+            <br><br>
+
+            <button type="submit" class="btn">
+                Place Order
+            </button>
+
+        </form>
+
+    </div>
+</section>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>

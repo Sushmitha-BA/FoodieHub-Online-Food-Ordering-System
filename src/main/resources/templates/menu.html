@@ -63,14 +63,19 @@
                 </p>
 
                 <p>
-                    Price: ₹<strong th:text="${item.price}">
-                        100
-                    </strong>
+                    Price: ₹
+                    <strong th:text="${item.price}">100</strong>
                 </p>
 
                 <p th:text="${item.category.name}">
                     Category
                 </p>
+
+                <!-- Add to Cart -->
+                <a th:href="@{/cart/add/{id}(id=${item.id})}"
+                   class="btn">
+                    Add to Cart
+                </a>
 
             </div>
 
@@ -80,6 +85,13 @@
         <p th:if="${#lists.isEmpty(foodItems)}">
             No food items available.
         </p>
+
+        <br>
+
+        <!-- View Cart -->
+        <a th:href="@{/cart}" class="btn">
+            View My Cart
+        </a>
 
     </div>
 </section>
