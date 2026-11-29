@@ -1,6 +1,17 @@
+
+# Maven build files
 target/
+
+# VS Code settings
 .vscode/
+
+# Java files
 *.class
 *.log
 *.iml
+
+# IDE settings
 .idea/
+
+# Protect local database credentials
+src/main/resources/application.properties
