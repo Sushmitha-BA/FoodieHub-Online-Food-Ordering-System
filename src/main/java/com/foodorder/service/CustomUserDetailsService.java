@@ -22,14 +22,22 @@ public class CustomUserDetailsService implements UserDetailsService {
     public UserDetails loadUserByUsername(String email)
             throws UsernameNotFoundException {
 
+        // Find user using email
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() ->
-                        new UsernameNotFoundException("User not found"));
+                    new UsernameNotFoundException(
+                        "User not found with email: " + email
+                    )
+                );
 
+        // Get the user's role from database
+        String role = user.getRole();
+
+        // Create Spring Security user
         return org.springframework.security.core.userdetails.User
                 .withUsername(user.getEmail())
                 .password(user.getPassword())
-                .authorities(user.getRole())
+                .authorities(role)
                 .build();
     }
 }

@@ -17,14 +17,18 @@
             View your previous food orders and their current status.
         </p>
 
+        <!-- No Orders Message -->
         <div th:if="${#lists.isEmpty(orders)}">
             <div class="card">
                 <h3>No Orders Found</h3>
                 <p>You have not placed any orders yet.</p>
-                <a th:href="@{/menu}" class="btn">Browse Food Menu</a>
+                <a th:href="@{/menu}" class="btn">
+                    Browse Food Menu
+                </a>
             </div>
         </div>
 
+        <!-- Customer Order History -->
         <div th:each="order : ${orders}" class="card">
 
             <h3>
@@ -40,8 +44,10 @@
             </p>
 
             <p>
-                Total Amount: ₹
-                <strong th:text="${order.totalAmount}">0</strong>
+                Total Amount:
+                <strong>
+                    &#8377;<span th:text="${order.totalAmount}">0.00</span>
+                </strong>
             </p>
 
             <p>
@@ -58,7 +64,9 @@
 
             <div th:each="item : ${order.items}">
                 <p>
-                    <span th:text="${item.foodItem.name}">Food Name</span>
+                    <strong th:text="${item.foodItem.name}">
+                        Food Name
+                    </strong>
                     -
                     Quantity:
                     <span th:text="${item.quantity}">1</span>
@@ -71,7 +79,9 @@
 
         <br>
 
-        <a th:href="@{/menu}" class="btn">Continue Shopping</a>
+        <a th:href="@{/menu}" class="btn">
+            Continue Shopping
+        </a>
 
     </div>
 </section>

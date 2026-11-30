@@ -1,5 +1,7 @@
+
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head th:fragment="head(title)">
     <meta charset="UTF-8">
@@ -12,14 +14,37 @@
 
 <header th:fragment="navbar" class="navbar">
     <div class="container nav-inner">
-        <a th:href="@{/}" class="brand">Foodie<span>Hub</span></a>
+
+        <a th:href="@{/}" class="brand">
+            Foodie<span>Hub</span>
+        </a>
+
         <nav class="nav-links">
             <a th:href="@{/}">Home</a>
             <a th:href="@{/menu}">Menu</a>
             <a th:href="@{/cart}">Cart</a>
-            <a th:href="@{/login}">Login</a>
-            <a th:href="@{/register}" class="btn btn-small">Register</a>
+
+            <!-- Links visible only when logged in -->
+            <span sec:authorize="isAuthenticated()">
+                <a th:href="@{/orders}">My Orders</a>
+
+                <form th:action="@{/logout}" method="post"
+                      style="display:inline;">
+                    <button type="submit" class="btn btn-small">
+                        Logout
+                    </button>
+                </form>
+            </span>
+
+            <!-- Links visible only when logged out -->
+            <span sec:authorize="isAnonymous()">
+                <a th:href="@{/login}">Login</a>
+                <a th:href="@{/register}" class="btn btn-small">
+                    Register
+                </a>
+            </span>
         </nav>
+
     </div>
 </header>
 
