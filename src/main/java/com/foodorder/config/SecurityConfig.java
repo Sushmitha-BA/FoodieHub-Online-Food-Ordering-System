@@ -3,7 +3,6 @@ package com.foodorder.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
@@ -11,13 +10,11 @@ import org.springframework.security.web.SecurityFilterChain;
 @Configuration
 public class SecurityConfig {
 
-    // Password encryption
     @Bean
     public BCryptPasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
-    // Spring Security configuration
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http)
             throws Exception {
@@ -25,10 +22,7 @@ public class SecurityConfig {
         http
             .csrf(csrf -> csrf.disable())
 
-            // Page access permissions
             .authorizeHttpRequests(auth -> auth
-
-                // Public pages
                 .requestMatchers(
                     "/",
                     "/login",
@@ -37,29 +31,47 @@ public class SecurityConfig {
                     "/images/**"
                 ).permitAll()
 
-                // Only administrators can access admin pages
                 .requestMatchers("/admin", "/admin/**")
                 .hasRole("ADMIN")
 
-                // Other pages are accessible
                 .anyRequest().permitAll()
             )
 
-            // Login configuration
             .formLogin(login -> login
                 .loginPage("/login")
                 .loginProcessingUrl("/login")
                 .usernameParameter("email")
                 .passwordParameter("password")
-                .defaultSuccessUrl("/", true)
+
+                // Redirect based on user role
+                .successHandler((request, response, authentication) -> {
+                    boolean isAdmin = authentication.getAuthorities()
+                        .stream()
+                        .anyMatch(authority ->
+                            authority.getAuthority().equals("ROLE_ADMIN")
+                        );
+
+                    if (isAdmin) {
+                        response.sendRedirect(
+                            request.getContextPath() + "/admin"
+                        );
+                    } else {
+                        response.sendRedirect(
+                            request.getContextPath() + "/"
+                        );
+                    }
+                })
+
                 .failureUrl("/login?error=true")
                 .permitAll()
             )
 
-            // Logout configuration
             .logout(logout -> logout
                 .logoutUrl("/logout")
                 .logoutSuccessUrl("/")
+                .invalidateHttpSession(true)
+                .clearAuthentication(true)
+                .deleteCookies("JSESSIONID")
                 .permitAll()
             );
 
