@@ -8,93 +8,322 @@
 
 <header th:replace="~{fragments/layout :: navbar}"></header>
 
-<section class="section">
-    <div class="container">
+<style>
+:root {
+    --burgundy: #741b35;
+    --dark: #4d1024;
+    --gold: #c49a45;
+    --cream: #fffaf2;
+}
 
-        <h2 class="section-title">Our Food Menu</h2>
+body {
+    background: var(--cream);
+    font-family: Arial, sans-serif;
+    color: #28131b;
+}
 
-        <p class="section-sub">
-            Choose your favourite food and enjoy!
-        </p>
+.menu-banner {
+    background: linear-gradient(120deg, #4d1024, #8b2947);
+    color: white;
+    text-align: center;
+    padding: 55px 20px;
+}
 
-        <!-- Food Search -->
-        <form th:action="@{/menu}" method="get" class="search-box">
+.menu-banner h1 {
+    font-size: 38px;
+    margin-bottom: 10px;
+}
 
-            <input type="text"
-                   name="keyword"
-                   placeholder="Search food items...">
+.menu-banner p {
+    color: #f3dfad;
+}
 
-            <button type="submit" class="btn">
-                Search
-            </button>
+.menu-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 35px 20px 60px;
+}
 
-        </form>
+.menu-title {
+    text-align: center;
+    color: var(--burgundy);
+    margin-bottom: 25px;
+}
 
-        <!-- Category Filter -->
-        <h3>Food Categories</h3>
+.search-form {
+    display: flex;
+    gap: 10px;
+    max-width: 600px;
+    margin: 25px auto;
+}
 
-        <div class="category-filter">
+.search-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #d8c4c8;
+    border-radius: 8px;
+}
 
-            <a th:href="@{/menu}" class="btn">
-                All
-            </a>
+.search-form button,
+.add-button {
+    background: var(--burgundy);
+    color: white;
+    border: none;
+    padding: 12px 17px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: bold;
+}
 
-            <a th:each="category : ${categories}"
-               th:href="@{/menu(categoryId=${category.id})}"
-               class="btn"
-               th:text="${category.name}">
-            </a>
+.search-form button:hover,
+.add-button:hover {
+    background: var(--dark);
+}
 
-        </div>
+.category-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 25px 0 35px;
+}
 
-        <!-- Food Items -->
-        <h3>Food Items</h3>
+.category-list a {
+    text-decoration: none;
+    color: var(--burgundy);
+    background: white;
+    border: 1px solid var(--gold);
+    padding: 10px 19px;
+    border-radius: 25px;
+    font-weight: bold;
+}
 
-        <div class="grid">
+.category-list a:hover {
+    background: var(--burgundy);
+    color: white;
+}
 
-            <div class="card" th:each="item : ${foodItems}">
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+    gap: 25px;
+}
 
-                <h3 th:text="${item.name}">
-                    Food Name
-                </h3>
+.food-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid #eee2d6;
+    box-shadow: 0 5px 20px rgba(50, 15, 25, .10);
+}
 
-                <p th:text="${item.description}">
-                    Food Description
-                </p>
+.food-image {
+    width: 100%;
+    height: 205px;
+    object-fit: cover;
+    display: block;
+    background: #eee;
+}
 
-                <p>
-                    Price: ₹
-                    <strong th:text="${item.price}">100</strong>
-                </p>
+.food-details {
+    padding: 19px;
+}
 
-                <p th:text="${item.category.name}">
+.food-details h3 {
+    color: var(--burgundy);
+    margin: 0 0 9px;
+    font-size: 21px;
+}
+
+.food-category {
+    color: #98733a;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+.food-description {
+    color: #6b6264;
+    font-size: 14px;
+    min-height: 42px;
+}
+
+.food-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.food-price {
+    color: var(--burgundy);
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 45px 15px;
+    background: white;
+    border-radius: 12px;
+}
+
+.cart-section {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.cart-button {
+    display: inline-block;
+    background: var(--gold);
+    color: #28131b;
+    text-decoration: none;
+    padding: 13px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+@media(max-width: 600px) {
+    .menu-banner h1 {
+        font-size: 29px;
+    }
+
+    .search-form {
+        flex-direction: column;
+    }
+}
+</style>
+
+<section class="menu-banner">
+    <h1>Our Royal Food Menu</h1>
+    <p>Delicious food, freshly prepared and delivered with love.</p>
+</section>
+
+<main class="menu-container">
+
+    <h2 class="menu-title">Explore Our Delicious Menu</h2>
+
+    <!-- Search -->
+    <form class="search-form" th:action="@{/menu}" method="get">
+        <input type="text"
+               name="keyword"
+               placeholder="Search burger, pizza, biryani...">
+        <button type="submit">Search Food</button>
+    </form>
+
+    <!-- Categories -->
+    <div class="category-list">
+        <a th:href="@{/menu}">All Foods</a>
+
+        <a th:each="category : ${categories}"
+           th:href="@{/menu(categoryId=${category.id})}"
+           th:text="${category.name}">
+            Category
+        </a>
+    </div>
+
+    <!-- Food cards -->
+    <div class="food-grid"
+         th:if="${not #lists.isEmpty(foodItems)}">
+
+        <div class="food-card" th:each="item : ${foodItems}">
+
+            <!-- Burger -->
+            <img class="food-image"
+                 th:if="${item.name.toLowerCase().contains('burger')}"
+                 src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700"
+                 alt="Burger">
+
+            <!-- Pizza -->
+            <img class="food-image"
+                 th:if="${item.name.toLowerCase().contains('pizza')}"
+                 src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=700"
+                 alt="Pizza">
+
+            <!-- Veg Biryani -->
+            <img class="food-image"
+                 th:if="${item.name.toLowerCase().contains('veg biryani')}"
+                 src="/images/veg-biryani.png"
+                 alt="Veg Biryani">
+
+            <!-- Chicken Biryani -->
+            <img class="food-image"
+                 th:if="${item.name.toLowerCase().contains('chicken biryani')}"
+                 src="/images/biryani.png"
+                 alt="Chicken Biryani">
+
+            <!-- Other Biryani -->
+            <img class="food-image"
+                 th:if="${item.name.toLowerCase().contains('biryani') and not (item.name.toLowerCase().contains('veg biryani') or item.name.toLowerCase().contains('chicken biryani'))}"
+                 src="https://images.unsplash.com/photo-1563379091339-03246963d96c?w=700"
+                 alt="Biryani">
+
+            <!-- Cake -->
+            <img class="food-image"
+                 th:if="${item.name.toLowerCase().contains('cake')}"
+                 src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700"
+                 alt="Cake">
+
+            <!-- Juice -->
+            <img class="food-image"
+                 th:if="${item.name.toLowerCase().contains('juice')}"
+                 src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=700"
+                 alt="Juice">
+
+            <!-- Default food image -->
+            <img class="food-image"
+                 th:unless="${item.name.toLowerCase().contains('burger') or item.name.toLowerCase().contains('pizza') or item.name.toLowerCase().contains('biryani') or item.name.toLowerCase().contains('cake') or item.name.toLowerCase().contains('juice')}"
+                 src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=700"
+                 alt="Delicious food">
+
+            <div class="food-details">
+
+                <h3 th:text="${item.name}">Food Name</h3>
+
+                <div class="food-category"
+                     th:text="${item.category.name}">
                     Category
+                </div>
+
+                <p class="food-description"
+                   th:text="${item.description}">
+                    Food description
                 </p>
 
-                <!-- Add to Cart -->
-                <a th:href="@{/cart/add/{id}(id=${item.id})}"
-                   class="btn">
-                    Add to Cart
-                </a>
+                <div class="food-bottom">
 
+                    <span class="food-price">
+                        ₹<span th:text="${item.price}">199</span>
+                    </span>
+
+                    <a class="add-button"
+                       th:href="@{/cart/add/{id}(id=${item.id})}">
+                        + Add to Cart
+                    </a>
+
+                </div>
             </div>
-
         </div>
+    </div>
 
-        <!-- Empty Message -->
-        <p th:if="${#lists.isEmpty(foodItems)}">
-            No food items available.
-        </p>
+    <!-- Empty menu -->
+    <div class="empty-message"
+         th:if="${#lists.isEmpty(foodItems)}">
+        <h3>No food items found!</h3>
+        <p>Try another search or category.</p>
+        <a class="add-button" th:href="@{/menu}">View All Foods</a>
+    </div>
 
-        <br>
-
-        <!-- View Cart -->
-        <a th:href="@{/cart}" class="btn">
+    <div class="cart-section">
+        <a class="cart-button" th:href="@{/cart}">
             View My Cart
         </a>
-
     </div>
-</section>
+
+</main>
 
 <footer th:replace="~{fragments/layout :: footer}"></footer>
 

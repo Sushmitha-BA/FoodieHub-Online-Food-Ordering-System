@@ -2,12 +2,15 @@
 package com.foodorder.controller;
 
 import com.foodorder.model.Order;
+import com.foodorder.model.OrderItem;
 import com.foodorder.model.User;
 import com.foodorder.repository.OrderRepository;
 import com.foodorder.repository.UserRepository;
 
+import org.hibernate.Hibernate;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -20,15 +23,14 @@ public class OrderController {
     private final OrderRepository orderRepository;
     private final UserRepository userRepository;
 
-    public OrderController(
-            OrderRepository orderRepository,
-            UserRepository userRepository) {
+    public OrderController(OrderRepository orderRepository,
+                           UserRepository userRepository) {
         this.orderRepository = orderRepository;
         this.userRepository = userRepository;
     }
 
-    // Display order success page
     @GetMapping("/order-success/{id}")
+    @Transactional(readOnly = true)
     public String showOrderSuccess(
             @PathVariable Long id,
             Authentication authentication,
@@ -39,30 +41,31 @@ public class OrderController {
         }
 
         Order order = orderRepository.findById(id)
-                .orElseThrow(() ->
-                        new IllegalArgumentException("Order not found"));
+                .orElseThrow(() -> new RuntimeException("Order not found"));
 
-        User user = userRepository.findByEmail(
-                authentication.getName()
-        ).orElseThrow(() ->
-                new IllegalArgumentException("User not found"));
+        User user = userRepository.findByEmail(authentication.getName())
+                .orElseThrow(() -> new RuntimeException("User not found"));
 
-        // Only the owner or an administrator can view the order
-        boolean isAdmin = authentication.getAuthorities().stream()
-                .anyMatch(authority ->
-                        authority.getAuthority().equals("ROLE_ADMIN"));
+        boolean isAdmin = authentication.getAuthorities()
+                .stream()
+                .anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
 
         if (!isAdmin && !order.getUser().getId().equals(user.getId())) {
             return "redirect:/orders";
         }
 
-        model.addAttribute("order", order);
+        Hibernate.initialize(order.getItems());
 
+        for (OrderItem item : order.getItems()) {
+            Hibernate.initialize(item.getFoodItem());
+        }
+
+        model.addAttribute("order", order);
         return "order-success";
     }
 
-    // Display logged-in customer's order history
     @GetMapping("/orders")
+    @Transactional(readOnly = true)
     public String showOrderHistory(
             Authentication authentication,
             Model model) {
@@ -71,17 +74,21 @@ public class OrderController {
             return "redirect:/login";
         }
 
-        User user = userRepository.findByEmail(
-                authentication.getName()
-        ).orElseThrow(() ->
-                new IllegalArgumentException("User not found"));
+        User user = userRepository.findByEmail(authentication.getName())
+                .orElseThrow(() -> new RuntimeException("User not found"));
 
         List<Order> orders =
-                orderRepository.findByUserIdOrderByOrderDateDesc(
-                        user.getId());
+                orderRepository.findByUserIdOrderByOrderDateDesc(user.getId());
+
+        for (Order order : orders) {
+            Hibernate.initialize(order.getItems());
+
+            for (OrderItem item : order.getItems()) {
+                Hibernate.initialize(item.getFoodItem());
+            }
+        }
 
         model.addAttribute("orders", orders);
-
         return "orders";
     }
 }

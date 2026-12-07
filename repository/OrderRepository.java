@@ -3,22 +3,30 @@ package com.foodorder.repository;
 
 import com.foodorder.model.Order;
 import com.foodorder.model.OrderStatus;
+
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 import java.util.Optional;
 
 public interface OrderRepository extends JpaRepository<Order, Long> {
 
-    // Get orders belonging to a particular customer
-    List<Order> findByUserIdOrderByOrderDateDesc(Long userId);
+    @Query("""
+        SELECT DISTINCT o
+        FROM Order o
+        LEFT JOIN FETCH o.items i
+        LEFT JOIN FETCH i.foodItem
+        WHERE o.user.id = :userId
+        ORDER BY o.orderDate DESC
+        """)
+    List<Order> findByUserIdOrderByOrderDateDesc(
+            @Param("userId") Long userId);
 
-    // Find an order using its order code
     Optional<Order> findByOrderCode(String orderCode);
 
-    // Get all orders, newest first
     List<Order> findAllByOrderByOrderDateDesc();
 
-    // Count orders by status
     long countByStatus(OrderStatus status);
 }

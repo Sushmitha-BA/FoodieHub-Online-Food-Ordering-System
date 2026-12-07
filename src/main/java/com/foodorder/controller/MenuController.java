@@ -1,3 +1,4 @@
+
 package com.foodorder.controller;
 
 import com.foodorder.repository.FoodItemRepository;
@@ -29,23 +30,31 @@ public class MenuController {
             Model model) {
 
         if (categoryId != null) {
+
             model.addAttribute(
                     "foodItems",
                     foodItemRepository.findByCategoryId(categoryId)
             );
+
         } else if (keyword != null && !keyword.isBlank()) {
+
             model.addAttribute(
                     "foodItems",
                     foodItemRepository.findByNameContainingIgnoreCase(keyword)
             );
+
         } else {
+
             model.addAttribute(
                     "foodItems",
-                    foodItemRepository.findAll()
+                    foodItemRepository.findAllWithCategory()
             );
         }
 
-        model.addAttribute("categories", categoryRepository.findAll());
+        model.addAttribute(
+                "categories",
+                categoryRepository.findAll()
+        );
 
         return "menu";
     }

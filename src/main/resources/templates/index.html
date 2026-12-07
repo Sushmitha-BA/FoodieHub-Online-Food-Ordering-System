@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head('Home')}"></head>
@@ -5,28 +6,177 @@
 
 <header th:replace="~{fragments/layout :: navbar}"></header>
 
-<!-- Hero section -->
-<section class="hero">
-    <div class="container hero-inner">
-        <h1>Hungry? Order your <span>favourite food</span> online</h1>
-        <p>Fresh, hot and delivered to your door. Pay with Cash on Delivery.</p>
-        <form class="search-box" th:action="@{/menu}" method="get">
-            <input type="text" name="keyword" placeholder="Search burgers, pizza, biryani...">
-            <button type="submit" class="btn">Search</button>
-        </form>
+<style>
+    .royal-hero {
+        background: linear-gradient(90deg, rgba(40, 10, 24, .96), rgba(70, 15, 38, .72)),
+        url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1600') center/cover;
+        color: white;
+        padding: 90px 0;
+        min-height: 440px;
+        display: flex;
+        align-items: center;
+        border-bottom: 4px solid #c49a45;
+    }
+
+    .royal-hero-content {
+        max-width: 650px;
+    }
+
+    .royal-label {
+        color: #e5c477;
+        text-transform: uppercase;
+        letter-spacing: 4px;
+        font-size: 13px;
+        font-weight: bold;
+    }
+
+    .royal-hero h1 {
+        font-family: Georgia, serif;
+        font-size: clamp(38px, 5vw, 62px);
+        line-height: 1.15;
+        margin: 18px 0;
+    }
+
+    .royal-hero h1 span {
+        color: #e5c477;
+    }
+
+    .royal-hero p {
+        font-size: 18px;
+        color: #f2e7e9;
+        margin-bottom: 28px;
+    }
+
+    .royal-search {
+        display: flex;
+        gap: 8px;
+        max-width: 530px;
+        background: white;
+        padding: 7px;
+        border-radius: 8px;
+    }
+
+    .royal-search input {
+        flex: 1;
+        min-width: 0;
+        border: none;
+        padding: 12px;
+        outline: none;
+    }
+
+    .royal-search button {
+        border-radius: 6px;
+    }
+
+    .royal-heading {
+        color: #4d1024;
+        font-family: Georgia, serif;
+    }
+
+    .royal-subtitle {
+        color: #76666b;
+        margin-bottom: 30px;
+    }
+
+    .category-card {
+        border: 1px solid #eadbd8;
+        border-bottom: 3px solid #c49a45;
+    }
+
+    .category-card:hover {
+        background: #fbf4f1;
+    }
+
+    .category-card .card-icon {
+        background: #741b35;
+        color: #f3dfad;
+        border: 2px solid #c49a45;
+    }
+
+    .royal-promo {
+        background: #4d1024;
+        color: white;
+        border-radius: 14px;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        align-items: center;
+        margin-top: 25px;
+    }
+
+    .royal-promo-content {
+        padding: 35px;
+    }
+
+    .royal-promo h2 {
+        font-family: Georgia, serif;
+        color: #f3dfad;
+        margin-bottom: 12px;
+    }
+
+    .royal-promo img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .royal-step .step-no {
+        background: #741b35;
+        color: #f3dfad;
+        border: 2px solid #c49a45;
+    }
+
+    @media(max-width: 650px) {
+        .royal-hero { padding: 65px 0; }
+        .royal-promo { grid-template-columns: 1fr; }
+        .royal-promo img { height: 190px; }
+        .royal-search { flex-direction: column; }
+        .royal-search button { width: 100%; }
+    }
+</style>
+
+<!-- ROYAL HERO -->
+<section class="royal-hero">
+    <div class="container">
+        <div class="royal-hero-content">
+            <div class="royal-label">Welcome to FoodieHub</div>
+
+            <h1>
+                Taste the Royal
+                <span>Side of Food</span>
+            </h1>
+
+            <p>
+                Discover delicious burgers, pizzas, biryanis and more.
+                Fresh flavours, unforgettable moments, delivered to your door.
+            </p>
+
+            <form class="royal-search" th:action="@{/menu}" method="get">
+                <input type="text" name="keyword"
+                       placeholder="Search your favourite food...">
+                <button type="submit" class="btn">Explore Menu</button>
+            </form>
+        </div>
     </div>
 </section>
 
-<!-- Categories -->
+<!-- FOOD CATEGORIES -->
 <section class="section">
     <div class="container">
-        <h2 class="section-title">Food Categories</h2>
-        <p class="section-sub">Pick a category and start ordering</p>
+        <h2 class="section-title royal-heading">Explore Our Categories</h2>
+        <p class="section-sub royal-subtitle">
+            Choose your favourite flavour and enjoy every bite
+        </p>
 
         <div class="grid">
-            <a class="card category-card" th:each="c : ${categories}"
+            <a class="card category-card"
+               th:each="c : ${categories}"
                th:href="@{/menu(categoryId=${c.id})}">
-                <div class="card-icon" th:text="${#strings.substring(c.name, 0, 1)}">B</div>
+
+                <div class="card-icon"
+                     th:text="${#strings.substring(c.name, 0, 1)}">B</div>
+
                 <h3 th:text="${c.name}">Category</h3>
                 <p th:text="${c.description}">Description</p>
             </a>
@@ -34,36 +184,65 @@
     </div>
 </section>
 
-<!-- How it works -->
+<!-- FEATURE BANNER -->
 <section class="section alt">
     <div class="container">
-        <h2 class="section-title">How It Works</h2>
-        <div class="grid grid-3">
-            <div class="card step">
-                <span class="step-no">1</span>
-                <h3>Choose</h3>
-                <p>Browse the menu and pick your food.</p>
+        <div class="royal-promo">
+            <div class="royal-promo-content">
+                <div class="royal-label">Made for food lovers</div>
+                <h2>Good Food. Great Moments.</h2>
+                <p>
+                    From cheesy burgers to delicious pizzas,
+                    find something special for every craving.
+                </p>
+                <br>
+                <a th:href="@{/menu}" class="btn">Order Now</a>
             </div>
-            <div class="card step">
+
+            <img
+                src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=900"
+                alt="Freshly prepared delicious pizza">
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section">
+    <div class="container">
+        <h2 class="section-title royal-heading">How It Works</h2>
+        <p class="section-sub royal-subtitle">
+            Your favourite food is just three steps away
+        </p>
+
+        <div class="grid grid-3">
+            <div class="card royal-step">
+                <span class="step-no">1</span>
+                <h3>Explore</h3>
+                <p>Browse our delicious food menu.</p>
+            </div>
+
+            <div class="card royal-step">
                 <span class="step-no">2</span>
                 <h3>Order</h3>
-                <p>Add to cart and enter your delivery address.</p>
+                <p>Add your favourites to the cart and checkout.</p>
             </div>
-            <div class="card step">
+
+            <div class="card royal-step">
                 <span class="step-no">3</span>
                 <h3>Enjoy</h3>
-                <p>Pay cash on delivery and enjoy your meal.</p>
+                <p>Receive your food and enjoy every bite.</p>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Database status -->
+<!-- DATABASE STATUS -->
 <section class="section">
     <div class="container">
         <div class="status-box">
             Database connected successfully.
-            Categories stored in MySQL: <strong th:text="${categoryCount}">0</strong>
+            Categories stored in MySQL:
+            <strong th:text="${categoryCount}">0</strong>
         </div>
     </div>
 </section>
