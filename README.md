@@ -138,9 +138,6 @@ Admin credentials should be configured and shared separately for local demonstra
 ## 👩‍💻 Project Contributors
 
 - Sushmitha B A
-- Sushma
-- Usha
-- Vibha
 
 ## 🎓 Project Information
 
